@@ -1,0 +1,26 @@
+[project]
+name = "apt-reports"
+version = "0.1.0"
+description = "Automated APT threat intelligence report downloader from Malpedia with Wayback Machine fallback"
+readme = "README.md"
+authors = [
+    { name = "bartek", email = "bartek.dmitruk@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.14.2",
+    "loguru>=0.7.3",
+    "requests>=2.32.5",
+    "typer>=0.20.0",
+]
+
+[project.scripts]
+apt-reports = "aptreports.main:main"
+fetch = "fetch:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aptreports"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
